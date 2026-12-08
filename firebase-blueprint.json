@@ -1,0 +1,179 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated creator profile, plan tier, and daily video generation credits.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in studio header."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional verified email address."
+        },
+        "planTier": {
+          "type": "string",
+          "enum": ["FREE", "PREMIUM"],
+          "description": "Subscription tier for watermark-free and unlimited generation."
+        },
+        "dailyCreditsUsed": {
+          "type": "integer",
+          "description": "Number of free daily credits used today."
+        },
+        "dailyLimit": {
+          "type": "integer",
+          "description": "Daily free video generation limit (default 3)."
+        },
+        "lastResetDate": {
+          "type": "string",
+          "description": "ISO local date string (YYYY-MM-DD) when daily credits were last reset."
+        },
+        "totalVideosCreated": {
+          "type": "integer",
+          "description": "Lifetime count of AI videos generated."
+        },
+        "bonusCredits": {
+          "type": "integer",
+          "description": "Extra credits earned via rewarded ads."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "planTier",
+        "dailyCreditsUsed",
+        "dailyLimit",
+        "lastResetDate",
+        "totalVideosCreated",
+        "bonusCredits",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VideoProject": {
+      "title": "VideoProject",
+      "description": "AI-generated video storyboard, voiceover script, style metadata, and preview thumbnail.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short project title."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Original prompt or YouTube script entered by the creator."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["TEXT_TO_VIDEO", "IMAGE_TO_VIDEO", "SCRIPT_TO_VIDEO"],
+          "description": "Generation mode used."
+        },
+        "style": {
+          "type": "string",
+          "enum": ["Cinematic", "Anime", "Cartoon", "Realistic", "Vlog", "3D"],
+          "description": "Visual style preset."
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["9:16", "16:9", "1:1"],
+          "description": "Target video aspect ratio."
+        },
+        "durationSec": {
+          "type": "integer",
+          "description": "Target duration in seconds (5, 10, or 15)."
+        },
+        "voiceLanguage": {
+          "type": "string",
+          "enum": ["Urdu", "English", "Hindi"],
+          "description": "AI voiceover language."
+        },
+        "voiceGender": {
+          "type": "string",
+          "enum": ["Male", "Female"],
+          "description": "AI voiceover voice profile."
+        },
+        "voiceoverScript": {
+          "type": "string",
+          "description": "Generated narration script for voiceover."
+        },
+        "scenesJson": {
+          "type": "string",
+          "description": "Serialized scene list with camera motion, captions, and visual direction."
+        },
+        "previewSummary": {
+          "type": "string",
+          "description": "Short visual production summary."
+        },
+        "watermarkRemoved": {
+          "type": "boolean",
+          "description": "Whether the NexaVideo AI watermark is unlocked for this video."
+        },
+        "thumbnailBase64": {
+          "type": "string",
+          "description": "Optional compressed JPEG keyframe thumbnail encoded as Base64."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "prompt",
+        "mode",
+        "style",
+        "aspectRatio",
+        "durationSec",
+        "voiceLanguage",
+        "voiceGender",
+        "voiceoverScript",
+        "scenesJson",
+        "previewSummary",
+        "watermarkRemoved",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Creator profile and daily credits state scoped to the authenticated user."
+    },
+    "/users/{userId}/videos/{videoId}": {
+      "schema": {
+        "$ref": "#/entities/VideoProject"
+      },
+      "description": "User-owned generated AI video projects and history."
+    }
+  }
+}

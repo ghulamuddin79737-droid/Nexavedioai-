@@ -1,0 +1,6 @@
+{
+  "name": "NexaVedioAi",
+  "description": "Free TikTok and Instagram AI Video Maker app powered by Hugging Face LTX-2.3 WebViewer with no API keys or payments required.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
